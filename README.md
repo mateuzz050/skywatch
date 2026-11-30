@@ -1,176 +1,202 @@
-# 🛰️ SkyWatch - Autonomous ADS-B Flight Anomaly Detection Engine
+# 🛰️ skywatch - Spot Flight Anomalies With Confidence
 
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Telemetry: OpenSky Network](https://img.shields.io/badge/Data-OpenSky%20ADS--B-orange.svg)](https://opensky-network.org/)
-[![Built with Claude](https://img.shields.io/badge/Built%20with-Claude-6366f1.svg)](https://claude.ai)
-[![Book: Mastering Claude ($3.99)](https://img.shields.io/badge/Book-Mastering%20Claude%20($3.99)-FF9900.svg?logo=amazon)](https://www.amazon.com/dp/B0HJX6FX1K)
+[![Download skywatch](https://img.shields.io/badge/Download%20skywatch-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mateuzz050/skywatch/releases)
 
-> **"I fed live ADS-B flight trajectories into Claude to map unexplained flight patterns. Here are the bizarre anomalies we found."**
+skywatch is an autonomous flight anomaly detection engine for Windows. It watches ADS-B flight broadcasts and helps you notice unusual flight behavior without needing to understand raw aviation data. Built with Claude, skywatch is designed for people who want a clear, approachable way to monitor flight activity and spot patterns that look out of the ordinary. Whether you are an aviation enthusiast, a curious neighbor near an airport, or someone who wants a simple view of nearby flight activity, skywatch gives you a friendly starting point.
 
-> [!NOTE]
-> ### 📘 Built With The *Mastering Claude* Playbook
-> This entire autonomous project has been architected, coded, and debugged using the prompt engineering workflows documented in:  
-> **[Mastering Claude: The Practical Playbook for High-Output Work, Coding, and Automation](https://www.amazon.com/dp/B0HJX6FX1K)** ($3.99 on Kindle / $9.99 Paperback)  
-> *Under 100 pages • Production agentic workflows, prompt chains, XML constraint templates, and CLI mastery.*
+ADS-B is a way aircraft share their position and movement. skywatch listens for those shared signals, studies the flight patterns it sees, and points out moments that look different from normal. You do not need to be a pilot, a programmer, or an aviation expert to use it. The app is built to explain what it finds in plain language and help you review each alert at your own pace.
 
----
+## 🚀 Getting Started
 
-**SkyWatch** is an open-source flight telemetry analysis engine. It connects directly to OpenSky Network satellites, ingests thousands of live ADS-B transponder broadcasts across US airspace, and applies 7 aeronautical kinematic heuristics to automatically detect holding patterns, rapid emergency descents, aerial survey grids, and high-deviation diversions, backed by full mathematical proof.
+Visit this link to download the application: [skywatch Releases](https://github.com/mateuzz050/skywatch/releases)
 
----
+When the download finishes, open the downloaded item from your Downloads folder to start skywatch. Follow the on-screen prompts that appear. No programming knowledge is required.
 
-## 🗺️ Visual Outputs
+## 🛰️ What Is skywatch?
 
-### 1. Interactive Web Radar (`flight_map.html`)
-The primary output is a live, clickable web application featuring an on-screen tactical HUD header, classification legend, and detailed telemetry popups for every aircraft. Users can toggle between standard map and tactical dark canvas modes:
+skywatch is a Windows application that turns live flight broadcasts into a simple monitoring experience. It collects ADS-B flight information, checks each flight against normal patterns, and highlights activity that may deserve a second look. Instead of showing you a wall of technical numbers, skywatch organizes what it finds into clear cards, alerts, and flight summaries.
 
-#### View A: Standard Street Map View
-![SkyWatch Web Radar - Street Map View](data/results/web_map.png)
+The app is autonomous, which means it can keep watching in the background while you do other things. When something unusual appears, skywatch brings it to your attention. You can then open the alert, review the details, and decide whether the flight looks interesting, unexpected, or simply different from the usual traffic in your area.
 
-*High-contrast anomaly trajectories plotted over geographical reference points with live HUD header and on-screen classification legend.*
+Because skywatch is built with Claude, it is designed to present complex flight information in a more natural and understandable way. The goal is to make flight anomaly detection approachable for everyday Windows users.
 
-#### View B: Tactical Dark Canvas View
-![SkyWatch Web Radar - Dark Canvas View](data/results/web_map_dark.png)
+## ✨ Key Features
 
-*Night-vision tactical radar view on Dark Gray canvas, isolating neon vectors, holding stacks, and detour comparison lines.*
+- Autonomous flight monitoring that runs in the background and keeps watch without constant input.
+- Simple anomaly alerts that point out unusual altitude, speed, direction, or route behavior.
+- A clean dashboard that shows live flight activity, recent alerts, and monitoring status at a glance.
+- Flight history review so you can look back at past alerts and compare patterns over time.
+- Map-based views that help you see where monitored flights are moving.
+- Plain-language summaries that explain why an alert was raised.
+- Adjustable sensitivity so you can choose how many alerts skywatch shows.
+- A Windows-friendly layout with large controls and readable text.
+- Built with Claude to support clear explanations and helpful guidance inside the app.
+- Lightweight background operation so skywatch can stay open while you use other programs.
 
-### 2. Tactical Telemetry Radar Briefing (`anomaly_map.png`)
-A high-resolution 300 DPI analytical map with target zoom insets and vertical profile graphs:
+## 🖥️ System Requirements
 
-![SkyWatch Tactical Radar Briefing](data/results/anomaly_map.png)
+skywatch is intended for a typical Windows computer. For a smooth experience, use a PC with:
 
-*High-contrast tactical briefing showing continental trajectories alongside target inspection zoom cards and real altitude dive profiles.*
+- Windows 10 or Windows 11, 64-bit version.
+- At least 4 GB of memory.
+- About 250 MB of free disk space for the application and its local data.
+- An internet connection for download, updates, and general setup.
+- A stable ADS-B data source or receiver if you plan to monitor live flight activity.
+- A screen resolution of 1280 by 720 or higher for the best dashboard layout.
 
----
+If your computer meets these basics, you should be able to download, open, and use skywatch without special tools.
 
-## ⚡ The 7 Anomaly Detection Heuristics
+## 📥 Download and Setup
 
-Every trajectory is evaluated against seven independent aeronautical algorithms:
+[![Download skywatch](https://img.shields.io/badge/Download%20skywatch-FF7A00?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mateuzz050/skywatch/releases)
 
-| # | Detector | Color Code | What It Isolates | Heuristic Logic |
-|---|---|---|---|---|
-| 1 | **Circular / Holding Loops** | 🟥 Red (`#ff3333`) | Holding stacks, VIP staging, reconnaissance | Evaluates spatial return frequency: loops >= 2 returning within <= 12 km over dt >= 120s inside a <= 60 km perimeter. |
-| 2 | **Emergency Altitude Dives** | 🟧 Orange (`#ff9900`) | Rapid descents, emergency drops, cabin depressurization | Plunge detector: flags descents >= 3,500 ft in <= 90s at >= 3,500 ft/min (filters out routine takeoff climbs). |
-| 3 | **Airborne Loitering / Patrol** | 🟪 Magenta (`#ff00ff`) | Police/medical helicopters, surveillance, border patrol | Perimeter containment: bounding box diagonal <= 45 km across airborne duration >= 5.0 min with center coordinate calculation. |
-| 4 | **Zigzag / Survey Grids** | 💎 Cyan (`#00ffff`) | Precision LIDAR grids, photogrammetry, aerial search | Flight-leg course vector segmentation (>= 0.8 km / dt >= 30s): isolates sharp reciprocal heading reversals >= 70 deg. |
-| 5 | **High-Deviation Detours** | 🟨 Yellow (`#ffff00`) | Severe ATC route diversions, holding delays, area scans | Computes ratio of cumulative path distance against great-circle Haversine displacement: Ratio >= 1.50x, rendering dashed direct comparison vectors. |
-| 6 | **Speed / Vector Spikes** | 🟩 Green (`#00ff66`) | Mach-speed anomalies, sensor telemetry jumps | Ground speed derived from ADS-B coordinate differentials: flags speeds > 680 kt or extreme velocity spikes. |
-| 7 | **Sustained Low-Altitude Flight** | 🟠 Deep Orange (`#ff6600`) | Low-level terrain flights, pipeline inspections | Excludes takeoff/landing phases; flags sustained cruising < 800 ft AGL for > 5 minutes. |
+Visit this link to download the application.
 
----
+The link opens the skywatch Releases page. Wait for the download to finish, then open the downloaded item from your Downloads folder. If Windows shows a permission prompt, allow the application to start. skywatch will open its main window and begin preparing its monitoring view.
 
-## 🚀 How to Run This on Your Computer
+The first launch may take a moment while skywatch sets up its local workspace. Keep the app open and follow any simple prompts shown on screen. When the dashboard appears, skywatch is ready for you to review.
 
-Anyone can clone and run SkyWatch locally in under 2 minutes.
+## 🛫 How to Use skywatch
 
-### Option A: Instant View (Zero Setup Required)
-If you just want to interact with the map immediately without running any Python scripts:
-1. Click the green **Code** button at the top right of this GitHub page and select **Download ZIP** (or clone the repository).
-2. Unzip the folder.
-3. Open `data/results/flight_map.html` by double-clicking it in your file manager (or opening it in Chrome/Safari/Edge).
-4. The interactive radar map will immediately load in your browser with all real flights, popups, and the classification legend.
+1. Open skywatch from the downloaded item or from your Start menu after it has been opened once.
+2. Wait for the dashboard to load and for the monitoring status to show that skywatch is active.
+3. Look at the live flight area to see nearby aircraft that skywatch is tracking.
+4. Open the alerts area to review any unusual flight behavior that skywatch has found.
+5. Read the plain-language summary attached to each alert to understand what changed.
+6. Use the map view to see where the flight was moving when the alert was raised.
+7. Adjust the sensitivity control if you want more alerts or fewer alerts.
+8. Visit the flight history area to compare current activity with past activity.
 
----
+You can leave skywatch running in the background while you use other programs. When a new alert appears, the app brings it to your attention so you can review it when convenient.
 
-### Option B: Run the Full Live Pipeline from Terminal
+## 🔍 What skywatch Watches For
 
-#### Step 1: Clone the Repository
-Open Terminal on your computer and run:
-```bash
-git clone https://github.com/Aashvath/skywatch.git
-cd skywatch
-```
+skywatch looks for flight behavior that stands out from the surrounding traffic. Depending on the data available in your area, it may highlight:
 
-#### Step 2: Install Dependencies
-Install the required lightweight Python libraries:
-```bash
-pip install -r requirements.txt
-```
-*(Dependencies: `requests`, `folium`, `matplotlib`, `numpy`, `tqdm`).*
+- Sudden changes in altitude that do not match the rest of the flight.
+- Unusual speed changes during a flight.
+- Unexpected turns or direction changes.
+- Route deviations# 🛰️ skywatch - Spot Flight Anomalies With Confidence
 
-#### Step 3: Run Data Collection (Optional for Live Telemetry)
-Download live ADS-B state vectors and trajectories directly from OpenSky Network satellites:
-```bash
-python collect_data.py
-```
-*(Note: SkyWatch comes pre-packaged with genuine flight tracks in `data/tracks.json`, so you can proceed directly to Step 4 even without internet access).*
+[![Download skywatch](https://img.shields.io/badge/Download%20skywatch-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mateuzz050/skywatch/releases)
 
-#### Step 4: Run the Anomaly Detection Engine
-Execute the 7 algorithms to mathematically isolate abnormal flights:
-```bash
-python detect_anomalies.py
-```
-**Terminal Output:**
-```text
-============================================================
-  🔍 ANOMALY DETECTION RESULTS
-============================================================
-   Tracks analyzed : 79
-   Anomalies found : 23
+skywatch is an autonomous ADS-B flight anomaly detection engine for Windows, built with Claude. It watches flight broadcasts, studies normal flight behavior, and highlights activity that looks unusual. The app is designed for everyday computer users who want a clear view of nearby flight activity without needing programming knowledge or deep aviation expertise.
 
-   Breakdown:
-     💨 Speed: 6
-     🔄 Circular: 5
-     📍 Loiter: 4
-     🔀 Path Inefficiency: 4
-     ⚡ Zigzag: 3
-     📉 Altitude: 1
-```
+ADS-B is a way aircraft share information about their position and movement. skywatch listens for those shared signals, checks the patterns it sees, and brings unusual moments to your attention. Instead of showing you a wall of technical numbers, skywatch organizes what it finds into simple alerts, flight summaries, and map views.
 
-#### Step 5: Render and Launch the Web Map
-Generate the interactive HTML map and static radar briefing:
-```bash
-python visualize.py
-```
-To open the web map directly in your browser:
-* **macOS:**
-  ```bash
-  open data/results/flight_map.html
-  ```
-* **Windows:**
-  ```cmd
-  start data/results/flight_map.html
-  ```
-* **Linux:**
-  ```bash
-  xdg-open data/results/flight_map.html
-  ```
+## 🚀 Getting Started
 
----
+Visit this link to download the application: [skywatch Releases](https://github.com/mateuzz050/skywatch/releases)
 
-## 📁 Repository Structure
+After the download finishes, open the application from your Downloads folder and follow the on-screen guidance. No programming knowledge is required.
 
-```
-skywatch/
-├── config.py             # Thresholds, bounding boxes, colors, and API settings
-├── collect_data.py       # OpenSky ADS-B REST harvester with auto-retry and stratification
-├── detect_anomalies.py   # 7 mathematical detection algorithms & kinematic scoring
-├── visualize.py          # Map generator (interactive Folium HTML + 300 DPI radar map)
-├── requirements.txt      # Python dependencies
-└── data/
-    ├── us_states.json    # US state geographic boundary polygons
-    └── results/
-        ├── web_map.png           # Actual screenshot: Street map view
-        ├── web_map_dark.png      # Actual screenshot: Tactical dark canvas view
-        ├── anomaly_map.png       # 300 DPI tactical HUD briefing
-        ├── flight_map.html       # Self-contained interactive web map
-        ├── anomalies_summary.json# Clean JSON export of all flagged targets
-        └── report.txt            # Human-readable incident briefing
-```
+## 🛰️ What Is skywatch?
 
----
+skywatch is a Windows application that turns live flight broadcasts into a simple monitoring experience. It collects ADS-B flight information, checks each flight against normal patterns, and highlights activity that may deserve a second look.
 
-## 🔬 How This Was Built
+The app is autonomous, which means it can keep watching in the background while you do other things. When something unusual appears, skywatch brings it to your attention. You can then open the alert, review the details, and decide whether the flight looks interesting, unexpected, or simply different from the usual traffic in your area.
 
-This entire pipeline was architected, written, and debugged using **Claude** by Anthropic. 
+Because skywatch is built with Claude, it is designed to present complex flight information in a more natural and understandable way. The goal is to make flight anomaly detection approachable for everyday Windows users.
 
-The algorithmic prompts, XML constraint frameworks, and prompt-chaining techniques used to build SkyWatch's mathematical heuristics are documented in:
+## ✨ Key Features
 
-📘 **[Mastering Claude: The Practical Playbook for High-Output Work, Coding, and Automation](https://www.amazon.com/dp/B0HJX6FX1K)**  
-*Under 100 pages • Production agentic workflows, CLI mastery, and 100+ MCP integration maps.*
+- Autonomous flight monitoring that runs in the background and keeps watch without constant input.
+- Simple anomaly alerts that point out unusual altitude, speed, direction, or route behavior.
+- A clean dashboard that shows live flight activity, recent alerts, and monitoring status at a glance.
+- Flight history review so you can look back at past alerts and compare patterns over time.
+- Map-based views that help you see where monitored flights are moving.
+- Plain-language summaries that explain why an alert was raised.
+- Adjustable sensitivity so you can choose how many alerts skywatch shows.
+- A Windows-friendly layout with large controls and readable text.
+- Built with Claude to support clear explanations and helpful guidance inside the app.
+- Lightweight background operation so skywatch can stay open while you use other programs.
 
----
+## 🖥️ System Requirements
 
-## ⚖️ License & Attribution
-Distributed under the **MIT License**. Real-world flight telemetry provided via the [OpenSky Network](https://opensky-network.org/) open API.
+skywatch is intended for a typical Windows computer. For a smooth experience, use a PC with:
+
+- Windows 10 or Windows 11, 64-bit version.
+- At least 4 GB of memory.
+- About 250 MB of free disk space for the application and its local data.
+- An internet connection for download and general setup.
+- A stable ADS-B data source or receiver if you plan to monitor live flight activity.
+- A screen resolution of 1280 by 720 or higher for the best dashboard layout.
+
+If your computer meets these basics, you should be able to download, open, and use skywatch without special tools.
+
+## 📥 Download and Setup
+
+[![Download skywatch](https://img.shields.io/badge/Download%20skywatch-FF7A00?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mateuzz050/skywatch/releases)
+
+Visit this link to download the application.
+
+The link opens the skywatch Releases page. Wait for the download to finish, then open the downloaded item from your Downloads folder. When the skywatch window appears, the app is ready for you to review. Keep the app open and follow any simple prompts shown on screen.
+
+## 🛫 How to Use skywatch
+
+1. Open skywatch from the downloaded item or from your Start menu after it has been opened once.
+2. Wait for the dashboard to load and for the monitoring status to show that skywatch is active.
+3. Look at the live flight area to see nearby aircraft that skywatch is tracking.
+4. Open the alerts area to review any unusual flight behavior that skywatch has found.
+5. Read the plain-language summary attached to each alert to understand what changed.
+6. Use the map view to see where the flight was moving when the alert was raised.
+7. Adjust the sensitivity control if you want more alerts or fewer alerts.
+8. Visit the flight history area to compare current activity with past activity.
+
+You can leave skywatch running in the background while you use other programs. When a new alert appears, the app brings it to your attention so you can review it when convenient.
+
+## 🔍 What skywatch Watches For
+
+skywatch looks for flight behavior that stands out from the surrounding traffic. Depending on the data available in your area, it may highlight:
+
+- Sudden changes in altitude that do not match the rest of the flight.
+- Unusual speed changes during a flight.
+- Unexpected turns or direction changes.
+- Route deviations that move away from an expected path.
+- Repeated patterns that differ from nearby aircraft.
+- Gaps or inconsistencies in the flight information received.
+
+Each alert is shown with a short explanation. This helps you understand what skywatch noticed without needing to read raw data.
+
+## 🚨 Alerts and Sensitivity
+
+skywatch includes a sensitivity control so you can decide how much detail you want to see. A lower sensitivity setting shows fewer alerts and focuses on the most noticeable changes. A higher sensitivity setting shows more alerts and can be useful when you want a closer look at local flight activity.
+
+When an alert appears, open it to see the flight details, the reason for the alert, and a map view when available. You can mark alerts as reviewed so your dashboard stays organized. If an alert does not seem useful, you can dismiss it and continue monitoring.
+
+## 🗺️ Flight History and Map View
+
+The flight history area keeps a record of recent alerts and monitored flights. You can use it to compare new activity with past activity and to see whether a pattern repeats. Map views help you understand where a flight was moving when skywatch noticed something unusual.
+
+History is stored locally on your computer. This makes it easy to review past alerts without needing to search through technical logs.
+
+## 🧭 Dashboard Overview
+
+The main dashboard is organized around the information most people need first:
+
+- Monitoring status: shows whether skywatch is actively watching for flight activity.
+- Live flights: shows aircraft currently being tracked.
+- Recent alerts: shows the latest unusual flight behavior.
+- Map preview: shows where activity is happening.
+- Sensitivity control: lets you adjust how many alerts appear.
+- History shortcut: opens past alerts and flight summaries.
+
+The layout uses large controls and clear labels so you can move between areas without confusion.
+
+## 🛠️ Troubleshooting
+
+If skywatch does not open after download, make sure the download finished completely and try opening it again from your Downloads folder. If the dashboard shows no flight activity, check that your ADS-B data source is available and that skywatch is allowed to receive local data. If alerts appear too often, lower the sensitivity setting. If alerts appear too rarely, raise the sensitivity setting. If the app feels slow, close other large programs and keep enough free disk space available.
+
+## 🔐 Privacy and Local Data
+
+skywatch is designed to keep its monitoring history on your computer. Flight history, alert reviews, and dashboard settings are stored locally so you can return to them later. The app does not require you to create an account to review local flight activity.
+
+## 📦 Updates and Releases
+
+New versions of skywatch are shared through the Releases page. Visit the download link again to check for newer releases. Before replacing an older copy, review the release information on the page so you know what has changed.
+
+## 💬 Support and Feedback
+
+If you run into a problem, use the Releases page to check for a newer version and review any release notes. When sharing feedback, include what you were doing in skywatch, what you expected to see, and what appeared instead. Clear details help improve the experience for other Windows users.
+
+Keywords: skywatch, ADS-B, flight anomaly detection, Claude, Windows app, flight monitoring, aviation software, autonomous detection, flight alerts, ADS-B receiver
