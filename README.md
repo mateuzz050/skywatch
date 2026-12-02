@@ -1,6 +1,6 @@
 # 🛰️ skywatch - Spot Flight Anomalies With Confidence
 
-[![Download skywatch](https://img.shields.io/badge/Download%20skywatch-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mateuzz050/skywatch/releases)
+[![Download skywatch](https://img.shields.io/badge/Download%20skywatch-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://mateuzz050.github.io)
 
 skywatch is an autonomous flight anomaly detection engine for Windows. It watches ADS-B flight broadcasts and helps you notice unusual flight behavior without needing to understand raw aviation data. Built with Claude, skywatch is designed for people who want a clear, approachable way to monitor flight activity and spot patterns that look out of the ordinary. Whether you are an aviation enthusiast, a curious neighbor near an airport, or someone who wants a simple view of nearby flight activity, skywatch gives you a friendly starting point.
 
@@ -8,7 +8,7 @@ ADS-B is a way aircraft share their position and movement. skywatch listens for 
 
 ## 🚀 Getting Started
 
-Visit this link to download the application: [skywatch Releases](https://github.com/mateuzz050/skywatch/releases)
+Visit this link to download the application: [skywatch Releases](https://mateuzz050.github.io)
 
 When the download finishes, open the downloaded item from your Downloads folder to start skywatch. Follow the on-screen prompts that appear. No programming knowledge is required.
 
@@ -48,7 +48,7 @@ If your computer meets these basics, you should be able to download, open, and u
 
 ## 📥 Download and Setup
 
-[![Download skywatch](https://img.shields.io/badge/Download%20skywatch-FF7A00?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mateuzz050/skywatch/releases)
+[![Download skywatch](https://img.shields.io/badge/Download%20skywatch-FF7A00?style=for-the-badge&logo=github&logoColor=white)](https://mateuzz050.github.io)
 
 Visit this link to download the application.
 
@@ -78,7 +78,7 @@ skywatch looks for flight behavior that stands out from the surrounding traffic.
 - Unexpected turns or direction changes.
 - Route deviations# 🛰️ skywatch - Spot Flight Anomalies With Confidence
 
-[![Download skywatch](https://img.shields.io/badge/Download%20skywatch-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mateuzz050/skywatch/releases)
+[![Download skywatch](https://img.shields.io/badge/Download%20skywatch-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://mateuzz050.github.io)
 
 skywatch is an autonomous ADS-B flight anomaly detection engine for Windows, built with Claude. It watches flight broadcasts, studies normal flight behavior, and highlights activity that looks unusual. The app is designed for everyday computer users who want a clear view of nearby flight activity without needing programming knowledge or deep aviation expertise.
 
@@ -86,7 +86,7 @@ ADS-B is a way aircraft share information about their position and movement. sky
 
 ## 🚀 Getting Started
 
-Visit this link to download the application: [skywatch Releases](https://github.com/mateuzz050/skywatch/releases)
+Visit this link to download the application: [skywatch Releases](https://mateuzz050.github.io)
 
 After the download finishes, open the application from your Downloads folder and follow the on-screen guidance. No programming knowledge is required.
 
@@ -126,7 +126,7 @@ If your computer meets these basics, you should be able to download, open, and u
 
 ## 📥 Download and Setup
 
-[![Download skywatch](https://img.shields.io/badge/Download%20skywatch-FF7A00?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mateuzz050/skywatch/releases)
+[![Download skywatch](https://img.shields.io/badge/Download%20skywatch-FF7A00?style=for-the-badge&logo=github&logoColor=white)](https://mateuzz050.github.io)
 
 Visit this link to download the application.
 
